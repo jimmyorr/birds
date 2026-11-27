@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="A curated, visual guide to the common and rare birds of Port Washington, NY. Discover local avian life with beautiful photography and dietary info."
+      content="A curated, visual guide to the common and rare birds of Port Washington, NY. Discover local avian life with beautiful photography, seasonal timing, and dietary info."
     />
     <title>Birds of Port Washington | cowneck</title>
     <link rel="canonical" href="https://birds.cowneck.com/" />
@@ -18,7 +18,7 @@
     <meta property="og:title" content="Birds of Port Washington | cowneck" />
     <meta
       property="og:description"
-      content="A curated, visual guide to the common and rare birds of Port Washington, NY. Discover local avian life with beautiful photography and dietary info."
+      content="A curated, visual guide to the common and rare birds of Port Washington, NY. Discover local avian life with beautiful photography, seasonal timing, and dietary info."
     />
     <meta property="og:url" content="https://birds.cowneck.com/" />
     <meta property="og:image" content="https://birds.cowneck.com/og-image.jpg" />
@@ -32,7 +32,7 @@
     <meta name="twitter:title" content="Birds of Port Washington | cowneck" />
     <meta
       name="twitter:description"
-      content="A curated, visual guide to the common and rare birds of Port Washington, NY. Discover local avian life with beautiful photography and dietary info."
+      content="A curated, visual guide to the common and rare birds of Port Washington, NY. Discover local avian life with beautiful photography, seasonal timing, and dietary info."
     />
     <meta name="twitter:image" content="https://birds.cowneck.com/og-image.jpg" />
 
@@ -43,7 +43,7 @@
       "@type": "CollectionPage",
       "name": "Birds of Port Washington",
       "url": "https://birds.cowneck.com/",
-      "description": "A curated, visual guide to the common and rare birds of Port Washington, NY. Discover local avian life with beautiful photography and dietary info.",
+      "description": "A curated, visual guide to the common and rare birds of Port Washington, NY. Discover local avian life with beautiful photography, seasonal timing, and dietary info.",
       "image": "https://birds.cowneck.com/og-image.jpg",
       "author": {
         "@type": "Person",
@@ -102,7 +102,7 @@
 
       header {
         text-align: center;
-        margin-bottom: 50px;
+        margin-bottom: 24px;
         padding: 40px 20px;
         background: linear-gradient(
           135deg,
@@ -130,6 +130,133 @@
         opacity: 0.95;
       }
 
+      /* Season Filter Bar */
+      .season-filter {
+        background: rgba(255, 255, 255, 0.82);
+        backdrop-filter: blur(8px);
+        border: 1.5px solid rgba(212, 165, 116, 0.38);
+        border-radius: 16px;
+        padding: 16px 20px;
+        margin-bottom: 48px;
+        box-shadow: 0 6px 20px rgba(26, 71, 42, 0.08);
+      }
+
+      .season-filter-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+      }
+
+      .season-btn {
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--primary-dark);
+        background: #ffffff;
+        border: 1.5px solid rgba(26, 71, 42, 0.2);
+        border-radius: 999px;
+        padding: 7px 16px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        line-height: 1.3;
+      }
+
+      .season-btn:hover {
+        border-color: var(--primary-light);
+        background: rgba(45, 122, 74, 0.07);
+        transform: translateY(-1px);
+      }
+
+      .season-btn:focus-visible {
+        outline: 2px solid var(--accent-warm);
+        outline-offset: 2px;
+      }
+
+      .season-btn[aria-pressed="true"] {
+        background: var(--primary-dark);
+        color: var(--accent-soft);
+        border-color: var(--primary-dark);
+        box-shadow: 0 3px 10px rgba(26, 71, 42, 0.22);
+      }
+
+      .season-now-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--primary-light);
+        display: inline-block;
+      }
+
+      .season-btn[aria-pressed="true"] .season-now-dot {
+        background: var(--accent-warm);
+      }
+
+      .season-filter-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 20px;
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(26, 71, 42, 0.1);
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        font-size: 0.82rem;
+        color: #4a5568;
+      }
+
+      .season-summary {
+        margin: 0;
+        font-weight: 500;
+        color: var(--primary-dark);
+      }
+
+      .season-legend {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.76rem;
+        color: #53625a;
+      }
+
+      .legend-item {
+        display: inline-flex;
+        align-items: flex-end;
+        gap: 5px;
+        line-height: 1;
+      }
+
+      .legend-swatch {
+        width: 12px;
+        border-radius: 2px;
+        display: inline-block;
+      }
+
+      .legend-swatch.peak {
+        height: 10px;
+        background: var(--primary-dark);
+      }
+
+      .legend-swatch.regular {
+        height: 7px;
+        background: var(--primary-light);
+      }
+
+      .legend-swatch.scarce {
+        height: 4px;
+        background: #b5834d;
+      }
+
+      .legend-swatch.absent {
+        height: 2px;
+        background: rgba(26, 71, 42, 0.2);
+      }
+
       /* Grid Layout */
       .container {
         max-width: 1200px;
@@ -138,6 +265,11 @@
 
       .category-section {
         margin-bottom: 60px;
+      }
+
+      .category-section[hidden],
+      .card[hidden] {
+        display: none !important;
       }
 
       .category-title {
@@ -160,9 +292,10 @@
         justify-content: center;
       }
 
-      /* When there are exactly 4 cards, restrict width to force 2 rows of 2 */
+      /* When there are exactly 4 visible cards, restrict width to force 2 rows of 2 */
       @media (min-width: 768px) {
-        .card-grid:has(> .card:nth-last-child(4):first-child) {
+        .card-grid:not(.filtered-grid):has(> .card:nth-last-child(4):first-child),
+        .card-grid.four-visible {
           max-width: 750px;
           margin: 0 auto;
         }
@@ -235,17 +368,125 @@
 
       .bird-diet {
         font-size: 0.85rem;
+        line-height: 1.45;
         color: var(--primary-light);
-        margin-top: 15px;
+        margin: 14px 0 0 0;
         font-weight: 500;
         background: rgba(45, 122, 74, 0.08);
         padding: 8px 12px;
         border-radius: 8px;
-        display: inline-block;
       }
 
       .bird-diet strong {
         color: var(--primary-dark);
+      }
+
+      .bird-season {
+        margin: 8px 0 0 0;
+        padding: 8px 12px;
+        border-radius: 8px;
+        background: rgba(212, 165, 116, 0.14);
+        border: 1px solid rgba(212, 165, 116, 0.24);
+      }
+
+      .bird-when {
+        margin: 0;
+        font-size: 0.85rem;
+        line-height: 1.45;
+        color: #4a3b2c;
+        font-weight: 500;
+      }
+
+      .bird-when strong {
+        color: var(--primary-dark);
+      }
+
+      .month-bar {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 3px;
+        margin-top: 7px;
+        padding-top: 6px;
+        border-top: 1px solid rgba(26, 71, 42, 0.09);
+      }
+
+      .month-bar:empty {
+        display: none;
+      }
+
+      .month-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        padding: 2px 1px;
+        border-radius: 4px;
+        transition: opacity 0.2s ease, background-color 0.2s ease;
+      }
+
+      .month-track {
+        width: 100%;
+        height: 10px;
+        display: flex;
+        align-items: flex-end;
+      }
+
+      .month-fill {
+        width: 100%;
+        border-radius: 2px;
+        transition: background-color 0.2s ease, height 0.2s ease;
+      }
+
+      .month-col[data-level="0"] .month-fill {
+        height: 2px;
+        background: rgba(26, 71, 42, 0.15);
+      }
+
+      .month-col[data-level="1"] .month-fill {
+        height: 4px;
+        background: #b5834d;
+      }
+
+      .month-col[data-level="2"] .month-fill {
+        height: 7px;
+        background: var(--primary-light);
+      }
+
+      .month-col[data-level="3"] .month-fill {
+        height: 10px;
+        background: var(--primary-dark);
+      }
+
+      .month-label {
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        font-size: 0.62rem;
+        line-height: 1;
+        color: #53625a;
+        font-weight: 600;
+        user-select: none;
+      }
+
+      .month-col[data-level="0"] .month-label {
+        opacity: 0.5;
+        font-weight: 500;
+      }
+
+      .month-col.is-now .month-label {
+        color: var(--primary-dark);
+        font-weight: 800;
+        text-decoration: underline;
+        text-decoration-color: var(--accent-warm);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 2px;
+      }
+
+      .month-bar.has-focus .month-col:not(.in-focus) {
+        opacity: 0.36;
+      }
+
+      .month-bar.has-focus .month-col.in-focus {
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: inset 0 0 0 1px rgba(26, 71, 42, 0.14);
       }
 
       .bird-desc {
@@ -412,6 +653,29 @@
           padding: 20px;
         }
 
+        .season-filter {
+          padding: 12px 10px;
+          margin-bottom: 36px;
+        }
+
+        .season-filter-buttons {
+          gap: 6px;
+        }
+
+        .season-btn {
+          font-size: 0.81rem;
+          padding: 6px 11px;
+        }
+
+        .season-filter-meta {
+          justify-content: center;
+          text-align: center;
+        }
+
+        .season-legend {
+          justify-content: center;
+        }
+
         .modal::after {
           display: none;
         }
@@ -425,6 +689,93 @@
         <h1>Birds of Port Washington</h1>
         <p class="subtitle">A curated guide to our local avian visitors</p>
       </header>
+
+      <nav
+        id="seasonFilter"
+        class="season-filter"
+        aria-label="Filter birds by time of year"
+      >
+        <div
+          class="season-filter-buttons"
+          role="group"
+          aria-label="Season selection"
+        >
+          <button
+            type="button"
+            id="filter-all"
+            class="season-btn"
+            data-season="all"
+            aria-pressed="true"
+          >
+            All birds
+          </button>
+          <button
+            type="button"
+            id="filter-now"
+            class="season-btn"
+            data-season="now"
+            aria-pressed="false"
+          >
+            <span class="season-now-dot" aria-hidden="true"></span>
+            <span id="rightNowLabel">Right now</span>
+          </button>
+          <button
+            type="button"
+            id="filter-spring"
+            class="season-btn"
+            data-season="spring"
+            aria-pressed="false"
+          >
+            Spring
+          </button>
+          <button
+            type="button"
+            id="filter-summer"
+            class="season-btn"
+            data-season="summer"
+            aria-pressed="false"
+          >
+            Summer
+          </button>
+          <button
+            type="button"
+            id="filter-fall"
+            class="season-btn"
+            data-season="fall"
+            aria-pressed="false"
+          >
+            Fall
+          </button>
+          <button
+            type="button"
+            id="filter-winter"
+            class="season-btn"
+            data-season="winter"
+            aria-pressed="false"
+          >
+            Winter
+          </button>
+        </div>
+        <div class="season-filter-meta">
+          <p id="seasonSummary" class="season-summary" aria-live="polite">
+            Showing all 34 local species
+          </p>
+          <div class="season-legend" aria-label="Monthly bar key">
+            <span class="legend-item">
+              <span class="legend-swatch peak" aria-hidden="true"></span>Peak
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch regular" aria-hidden="true"></span>Regular
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch scarce" aria-hidden="true"></span>Scarce
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch absent" aria-hidden="true"></span>Absent
+            </span>
+          </div>
+        </div>
+      </nav>
 
       <!-- GROUP: Woodpeckers -->
       <section class="category-section">
@@ -448,6 +799,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Suet, sunflower seeds
               </p>
+              <div class="bird-season" data-months="3,3,2,2,2,2,2,2,2,2,3,3">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Year-round · Peak Nov–Feb
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Year-round resident, peaking at feeders November through February"
+                ></div>
+              </div>
             </div>
           </article>
           <article class="card">
@@ -463,6 +824,16 @@
                 bill and overall size.
               </p>
               <p class="bird-diet"><strong>♥ Loves:</strong> Suet, insects</p>
+              <div class="bird-season" data-months="3,3,2,2,2,2,2,2,2,2,3,3">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Year-round · Best at winter suet
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Year-round resident, easiest to spot at suet feeders November through February"
+                ></div>
+              </div>
             </div>
           </article>
           <article class="card">
@@ -481,6 +852,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Suet, peanuts, oranges
               </p>
+              <div class="bird-season" data-months="2,2,3,3,3,2,2,2,2,2,2,2">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Year-round · Vocal in spring
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Year-round resident, most vocal March through May"
+                ></div>
+              </div>
             </div>
           </article>
           <article class="card">
@@ -499,6 +880,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Ants, beetles, suet
               </p>
+              <div class="bird-season" data-months="1,1,2,3,2,2,2,2,3,3,1,1">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Year-round · Peak Apr–Oct
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Regular March through October, peaking in April and September–October; scarce in winter"
+                ></div>
+              </div>
             </div>
           </article>
         </div>
@@ -526,6 +917,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Black oil sunflower, suet
               </p>
+              <div class="bird-season" data-months="3,3,3,2,2,2,2,2,2,3,3,3">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Year-round · Peak Oct–Mar
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Year-round resident, peaking at feeders October through March"
+                ></div>
+              </div>
             </div>
           </article>
           <article class="card">
@@ -544,6 +945,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Sunflower seeds, peanuts
               </p>
+              <div class="bird-season" data-months="3,3,3,2,2,2,2,2,2,3,3,3">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Year-round · Peak Oct–Mar
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Year-round resident, peaking at feeders October through March"
+                ></div>
+              </div>
             </div>
           </article>
           <article class="card">
@@ -562,6 +973,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Suet, peanuts, sunflower hearts
               </p>
+              <div class="bird-season" data-months="2,2,2,1,0,0,0,0,2,3,3,2">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Sep–Apr · Winter visitor
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Fall and winter visitor from September through April, peaking October–November; absent May–August"
+                ></div>
+              </div>
             </div>
           </article>
         </div>
@@ -589,6 +1010,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Sunflower seeds, safflower
               </p>
+              <div class="bird-season" data-months="3,3,3,3,3,3,2,2,2,2,3,3">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Year-round · Vivid in winter
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Year-round resident, abundant November through June"
+                ></div>
+              </div>
             </div>
           </article>
           <article class="card">
@@ -607,6 +1038,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Whole peanuts, suet
               </p>
+              <div class="bird-season" data-months="2,2,2,2,3,2,2,2,3,3,2,2">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Year-round · Big fall flocks
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Year-round resident with largest migratory flocks in May and September–October"
+                ></div>
+              </div>
             </div>
           </article>
           <article class="card">
@@ -625,6 +1066,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Mealworms, fruit, berries
               </p>
+              <div class="bird-season" data-months="1,1,3,3,3,3,3,3,3,3,2,1">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Mostly Mar–Nov · Scarce winter
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Abundant March through November; scarce berry-eating flocks December–February"
+                ></div>
+              </div>
             </div>
           </article>
           <article class="card">
@@ -643,6 +1094,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Insects, seeds, grains
               </p>
+              <div class="bird-season" data-months="1,1,3,3,3,3,3,2,2,3,2,1">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Late Feb–Nov · Spring herald
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Common March through November, arriving late February; scarce in mid-winter"
+                ></div>
+              </div>
             </div>
           </article>
           <article class="card">
@@ -661,6 +1122,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Nyjer (thistle), sunflower chips
               </p>
+              <div class="bird-season" data-months="2,2,2,2,3,3,3,3,3,2,2,2">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Year-round · Bright yellow May–Sep
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Year-round resident; males wear bright yellow breeding plumage May through September"
+                ></div>
+              </div>
             </div>
           </article>
         </div>
@@ -688,6 +1159,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> White millet, sunflower chips
               </p>
+              <div class="bird-season" data-months="3,3,3,2,0,0,0,0,1,3,3,3">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Oct–Apr · Winter visitor
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Winter visitor from October through April, scarce in late September; absent May–August"
+                ></div>
+              </div>
             </div>
           </article>
           <article class="card">
@@ -706,6 +1187,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Mealworms, suet, peanuts
               </p>
+              <div class="bird-season" data-months="2,2,3,3,3,2,2,2,2,2,2,2">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Year-round · Sings all year
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Year-round resident, vocal in every season and peaking in spring"
+                ></div>
+              </div>
             </div>
           </article>
         </div>
@@ -733,6 +1224,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Fruit, jelly, insects
               </p>
+              <div class="bird-season" data-months="0,0,0,1,3,3,3,3,3,2,0,0">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Late Apr–Oct · Summer breeder
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Summer breeder from May through October, arriving late April; absent November–March"
+                ></div>
+              </div>
             </div>
           </article>
           <article class="card">
@@ -752,6 +1253,16 @@
                 <strong>♥ Loves:</strong> Insects, berries, guarding tomato
                 plants
               </p>
+              <div class="bird-season" data-months="2,2,3,3,3,3,3,2,2,2,2,2">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Year-round · Vocal Mar–Jul
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Year-round resident, singing most actively March through July"
+                ></div>
+              </div>
             </div>
           </article>
         </div>
@@ -779,6 +1290,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Grains, seeds, scraps
               </p>
+              <div class="bird-season" data-months="3,3,3,3,3,3,3,3,3,3,3,3">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Year-round · Always present
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Abundant year-round resident in every month"
+                ></div>
+              </div>
             </div>
           </article>
           <article class="card">
@@ -797,6 +1318,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Seeds, insects, fruit
               </p>
+              <div class="bird-season" data-months="2,2,3,3,3,3,3,2,2,3,2,2">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Year-round · Peak song Feb–Aug
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Year-round resident, peaking March through July and in October migration"
+                ></div>
+              </div>
             </div>
           </article>
           <article class="card">
@@ -815,6 +1346,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Millet, sunflower seeds, fruit
               </p>
+              <div class="bird-season" data-months="3,3,3,3,1,0,0,0,1,3,3,3">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Oct–May · Fall to spring visitor
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Common visitor from October through April, scarce in May and September; absent June–August"
+                ></div>
+              </div>
             </div>
           </article>
         </div>
@@ -842,6 +1383,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Sunflower seeds, thistle
               </p>
+              <div class="bird-season" data-months="3,3,3,3,3,3,3,2,2,3,3,3">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Year-round · Feeder regular
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Common year-round feeder resident"
+                ></div>
+              </div>
             </div>
           </article>
           <article class="card">
@@ -860,6 +1411,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Millet, cracked corn
               </p>
+              <div class="bird-season" data-months="3,3,3,3,3,3,3,3,3,3,3,3">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Year-round · Peak cooing Mar–Jul
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Abundant year-round resident"
+                ></div>
+              </div>
             </div>
           </article>
           <article class="card">
@@ -878,6 +1439,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Seeds, grains, scraps
               </p>
+              <div class="bird-season" data-months="3,3,3,3,3,3,3,3,3,3,3,3">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Year-round · Always around
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Abundant year-round resident"
+                ></div>
+              </div>
             </div>
           </article>
         </div>
@@ -905,6 +1476,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Aquatic plants, seeds, insects
               </p>
+              <div class="bird-season" data-months="3,3,3,2,2,2,2,2,2,3,3,3">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Year-round · Winter pond flocks
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Year-round resident, with largest flocks October through March"
+                ></div>
+              </div>
             </div>
           </article>
           <article class="card">
@@ -923,6 +1504,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Grass, grains, aquatic plants
               </p>
+              <div class="bird-season" data-months="3,3,3,2,2,2,2,2,2,3,3,3">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Year-round · Big flocks Oct–Mar
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Year-round resident, joined by large migratory flocks October through March"
+                ></div>
+              </div>
             </div>
           </article>
           <article class="card">
@@ -941,6 +1532,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Aquatic vegetation, grazing
               </p>
+              <div class="bird-season" data-months="2,2,2,2,2,2,2,2,2,2,2,2">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Year-round · Bay &amp; pond resident
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Steady year-round resident on bays and ponds"
+                ></div>
+              </div>
             </div>
           </article>
         </div>
@@ -968,6 +1569,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Fish, frogs, patience
               </p>
+              <div class="bird-season" data-months="1,1,2,3,2,2,2,3,3,3,2,1">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Year-round · Peak Apr–Nov
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Regular March through November, scarcer along open tidal water in mid-winter"
+                ></div>
+              </div>
             </div>
           </article>
           <article class="card">
@@ -986,6 +1597,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Fish, frogs, insects
               </p>
+              <div class="bird-season" data-months="0,0,1,2,3,3,3,3,3,2,1,0">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Apr–Nov · Warm-season wader
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Warm-season marsh wader from April through October, scarce in late March and November; absent in winter"
+                ></div>
+              </div>
             </div>
           </article>
           <article class="card">
@@ -1004,6 +1625,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Fish, crustaceans, scraps
               </p>
+              <div class="bird-season" data-months="3,3,3,2,2,2,2,2,2,3,3,3">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Year-round · Most abundant winter
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Year-round coastal resident, most abundant October through March"
+                ></div>
+              </div>
             </div>
           </article>
           <article class="card">
@@ -1021,6 +1652,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Fish, amphibians, crustaceans
               </p>
+              <div class="bird-season" data-months="1,1,1,3,3,3,3,3,3,3,2,1">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Mostly Apr–Nov · Scarce winter
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Abundant April through November; scarce in winter"
+                ></div>
+              </div>
             </div>
           </article>
         </div>
@@ -1048,6 +1689,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Nectar, small insects
               </p>
+              <div class="bird-season" data-months="0,0,0,0,2,2,2,3,2,0,0,0">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> May–Sep · Summer visitor
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Summer visitor from May through September, peaking in August; absent October–April"
+                ></div>
+              </div>
             </div>
           </article>
           <article class="card">
@@ -1066,6 +1717,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Small mammals, birds
               </p>
+              <div class="bird-season" data-months="3,3,3,2,2,2,2,2,2,3,3,3">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Year-round · Most visible Oct–Mar
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Year-round resident, easiest to spot October through March"
+                ></div>
+              </div>
             </div>
           </article>
           <article class="card">
@@ -1084,6 +1745,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Live fish (exclusively)
               </p>
+              <div class="bird-season" data-months="0,0,2,3,3,3,3,3,3,1,0,0">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Mid-Mar–Oct · Coastal breeder
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Coastal nesting migrant from mid-March through September, scarce in October; absent November–February"
+                ></div>
+              </div>
             </div>
           </article>
         </div>
@@ -1111,6 +1782,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Suet, everything
               </p>
+              <div class="bird-season" data-months="3,3,3,3,3,3,3,3,3,3,3,3">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Year-round · Winter murmurations
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Abundant year-round resident"
+                ></div>
+              </div>
             </div>
           </article>
           <article class="card">
@@ -1129,6 +1810,16 @@
               <p class="bird-diet">
                 <strong>♥ Loves:</strong> Corn, sunflower, anything edible
               </p>
+              <div class="bird-season" data-months="1,1,3,3,3,3,3,3,3,3,2,1">
+                <p class="bird-when">
+                  <strong>◷ When:</strong> Late Feb–Nov · Scarce mid-winter
+                </p>
+                <div
+                  class="month-bar"
+                  role="img"
+                  aria-label="Abundant March through November; scarce in mid-winter"
+                ></div>
+              </div>
             </div>
           </article>
         </div>
@@ -1166,6 +1857,196 @@
       const allImages = Array.from(document.querySelectorAll(".card img"));
       let currentImageIndex = 0;
 
+      // Seasonal Presence Bars & Filter
+      const MONTH_INITIALS = [
+        "J",
+        "F",
+        "M",
+        "A",
+        "M",
+        "J",
+        "J",
+        "A",
+        "S",
+        "O",
+        "N",
+        "D",
+      ];
+      const MONTH_SHORT = [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec",
+      ];
+      const MONTH_NAMES = [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+      ];
+      const LEVEL_LABELS = ["Absent", "Scarce", "Regular", "Peak"];
+      const currentMonthIndex = new Date().getMonth();
+
+      const rightNowLabel = document.getElementById("rightNowLabel");
+      if (rightNowLabel) {
+        rightNowLabel.textContent = `Right now · ${MONTH_SHORT[currentMonthIndex]}`;
+      }
+
+      const allCards = Array.from(document.querySelectorAll(".card"));
+      const cardData = allCards.map((card) => {
+        const seasonEl = card.querySelector(".bird-season");
+        const barEl = card.querySelector(".month-bar");
+        const rawMonths = seasonEl
+          ? seasonEl.getAttribute("data-months") || ""
+          : "";
+        const levels = rawMonths
+          .split(",")
+          .map((n) => Number.parseInt(n.trim(), 10));
+
+        const monthCols = [];
+        if (barEl && levels.length === 12) {
+          levels.forEach((level, idx) => {
+            const col = document.createElement("span");
+            col.className = "month-col";
+            if (idx === currentMonthIndex) {
+              col.classList.add("is-now");
+            }
+            col.setAttribute("data-level", String(level));
+            col.setAttribute(
+              "title",
+              `${MONTH_NAMES[idx]}: ${LEVEL_LABELS[level] || "Present"}`,
+            );
+
+            const track = document.createElement("span");
+            track.className = "month-track";
+            const fill = document.createElement("span");
+            fill.className = "month-fill";
+            track.appendChild(fill);
+
+            const label = document.createElement("span");
+            label.className = "month-label";
+            label.textContent = MONTH_INITIALS[idx];
+
+            col.appendChild(track);
+            col.appendChild(label);
+            barEl.appendChild(col);
+            monthCols.push(col);
+          });
+        }
+
+        return { card, barEl, levels, monthCols };
+      });
+
+      const SEASON_MONTHS = {
+        all: null,
+        now: [currentMonthIndex],
+        spring: [2, 3, 4],
+        summer: [5, 6, 7],
+        fall: [8, 9, 10],
+        winter: [11, 0, 1],
+      };
+
+      const filterButtons = Array.from(
+        document.querySelectorAll(".season-btn"),
+      );
+      const seasonSummary = document.getElementById("seasonSummary");
+      const categorySections = Array.from(
+        document.querySelectorAll(".category-section"),
+      );
+
+      function applySeasonFilter(season) {
+        const activeMonths = SEASON_MONTHS[season] || null;
+        let visibleCount = 0;
+
+        cardData.forEach(({ card, barEl, levels, monthCols }) => {
+          const isMatch =
+            !activeMonths ||
+            activeMonths.some((monthIdx) => (levels[monthIdx] || 0) >= 2);
+
+          card.hidden = !isMatch;
+          if (isMatch) {
+            visibleCount += 1;
+          }
+
+          if (barEl) {
+            barEl.classList.toggle("has-focus", Boolean(activeMonths));
+          }
+          monthCols.forEach((col, idx) => {
+            col.classList.toggle(
+              "in-focus",
+              Boolean(activeMonths && activeMonths.includes(idx)),
+            );
+          });
+        });
+
+        categorySections.forEach((section) => {
+          const grid = section.querySelector(".card-grid");
+          const visibleInSection = Array.from(
+            section.querySelectorAll(".card"),
+          ).filter((c) => !c.hidden);
+
+          section.hidden = visibleInSection.length === 0;
+          if (grid) {
+            grid.classList.toggle("filtered-grid", season !== "all");
+            grid.classList.toggle(
+              "four-visible",
+              visibleInSection.length === 4,
+            );
+          }
+        });
+
+        filterButtons.forEach((btn) => {
+          const isSelected = btn.getAttribute("data-season") === season;
+          btn.setAttribute("aria-pressed", String(isSelected));
+        });
+
+        if (seasonSummary) {
+          const total = cardData.length;
+          if (season === "all") {
+            seasonSummary.textContent = `Showing all ${total} local species`;
+          } else if (season === "now") {
+            seasonSummary.textContent = `${visibleCount} of ${total} species expected in ${MONTH_NAMES[currentMonthIndex]}`;
+          } else if (season === "spring") {
+            seasonSummary.textContent =
+              visibleCount === total
+                ? `Spring (Mar–May) · All ${total} species occur as winter visitors overlap with returning migrants`
+                : `Spring (Mar–May) · ${visibleCount} of ${total} species expected`;
+          } else if (season === "summer") {
+            seasonSummary.textContent = `Summer (Jun–Aug) · ${visibleCount} of ${total} species expected (winter visitors head north)`;
+          } else if (season === "fall") {
+            seasonSummary.textContent =
+              visibleCount === total
+                ? `Fall (Sep–Nov) · All ${total} species occur during autumn migration and feeder turnover`
+                : `Fall (Sep–Nov) · ${visibleCount} of ${total} species expected`;
+          } else if (season === "winter") {
+            seasonSummary.textContent = `Winter (Dec–Feb) · ${visibleCount} of ${total} hardy residents and northern visitors expected`;
+          }
+        }
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const selected = btn.getAttribute("data-season") || "all";
+          applySeasonFilter(selected);
+        });
+      });
+
       // UX: Back to Top
       const backToTopBtn = document.getElementById("backToTop");
 
@@ -1176,7 +2057,6 @@
         const originalText = title.textContent;
         const lootText = title.getAttribute("data-loot");
         const lootColor = title.getAttribute("data-color");
-        const originalColor = window.getComputedStyle(title).color; // Save original color
 
         if (lootText) {
           // Toggle state tracking
@@ -1235,15 +2115,26 @@
       function navigateImage(direction) {
         if (!modal.classList.contains("active")) return;
 
-        currentImageIndex += direction;
+        const visibleIndices = allImages
+          .map((img, idx) => ({ img, idx }))
+          .filter(({ img }) => {
+            const card = img.closest(".card");
+            return !card || !card.hidden;
+          })
+          .map(({ idx }) => idx);
 
-        // Wrap around
-        if (currentImageIndex >= allImages.length) {
-          currentImageIndex = 0;
-        } else if (currentImageIndex < 0) {
-          currentImageIndex = allImages.length - 1;
+        if (visibleIndices.length === 0) return;
+
+        const pos = visibleIndices.indexOf(currentImageIndex);
+        let nextPos;
+        if (pos === -1) {
+          nextPos = direction > 0 ? 0 : visibleIndices.length - 1;
+        } else {
+          nextPos =
+            (pos + direction + visibleIndices.length) % visibleIndices.length;
         }
 
+        currentImageIndex = visibleIndices[nextPos];
         showImage(currentImageIndex);
       }
 
